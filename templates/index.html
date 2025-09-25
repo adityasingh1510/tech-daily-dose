@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Tech Bundle</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    /* Smooth read more link */
+    #cs-url {
+      margin-top: 8px;
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 5px;
+      background: #007bff;
+      color: #fff;
+      font-size: 14px;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    #cs-url:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚀 Daily Tech Bundle</h1>
+    <p>Your daily dose of coding, news & interview prep!</p>
+  </header>
+
+  <main>
+    <section id="bundle">
+      <!-- Coding Problem -->
+      <div class="card coding-problem">
+        <h2>💻 Coding Problem</h2>
+        <p id="problem-title">Loading...</p>
+        <p><strong>Difficulty:</strong> <span id="problem-difficulty"></span></p>
+        <a id="problem-url" href="#" target="_blank">Solve Now →</a>
+      </div>
+
+      <!-- Tech News -->
+      <div class="card tech-news">
+        <h2>📰 Tech News</h2>
+        <p id="news-headline">Loading...</p>
+        <p id="news-summary"></p>
+        <a id="news-url" href="#" target="_blank">Read More →</a>
+      </div>
+
+      <!-- ✅ CS Concept with direct Read More link -->
+      <div class="card cs-topic">
+        <h2>💡 CS Concept</h2>
+        <p id="cs-title">Loading...</p>
+        <p id="cs-explanation"></p>
+        <a id="cs-url" href="#" target="_blank" style="display:none;">Read More →</a>
+      </div>
+
+      <!-- Interview Q&A -->
+      <div class="card interview">
+        <h2>🎤 Interview Q&A</h2>
+        <p><strong>Q:</strong> <span id="interview-q">Loading...</span></p>
+        <p><strong>A:</strong> <span id="interview-a">Loading...</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>⚡ Built with Flask + GeeksforGeeks + NewsAPI</p>
+  </footer>
+
+  <script>
+    async function loadBundle() {
+      const res = await fetch("/daily-bundle");
+      const data = await res.json();
+
+      // ✅ Coding Problem
+      document.getElementById("problem-title").innerText = data.coding_problem.title;
+      document.getElementById("problem-difficulty").innerText = data.coding_problem.difficulty;
+      document.getElementById("problem-url").href = data.coding_problem.url;
+
+      // ✅ Tech News
+      document.getElementById("news-headline").innerText = data.tech_news.headline;
+      document.getElementById("news-summary").innerText = data.tech_news.summary;
+      document.getElementById("news-url").href = data.tech_news.url;
+
+      // ✅ CS Topic
+      document.getElementById("cs-title").innerText = data.cs_topic.title;
+      document.getElementById("cs-explanation").innerText = data.cs_topic.explanation;
+
+      const csUrl = document.getElementById("cs-url");
+      if (data.cs_topic.url && data.cs_topic.url !== "#") {
+        csUrl.href = data.cs_topic.url;
+        csUrl.style.display = "inline-block";
+      }
+
+      // ✅ Interview Q&A
+      document.getElementById("interview-q").innerText = data.interview_qna.question;
+      document.getElementById("interview-a").innerText = data.interview_qna.answer;
+    }
+
+    loadBundle();
+  </script>
+</body>
+</html>
